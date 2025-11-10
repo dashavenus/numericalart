@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NumericalArt — animation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <!-- SVG hill + moving ball + rays -->
+    <svg id="scene" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.15"/>
+        </filter>
+      </defs>
+
+      <!-- hill path -->
+      <path id="hill" d="M60 260 C220 80 380 80 460 260 C540 440 700 80 840 260" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- ball (dot) that will roll above the hill -->
+      <g id="ballGroup" transform="translate(-50,-50)">
+        <circle id="ball" cx="0" cy="0" r="10" fill="#000" filter="url(#softShadow)"/>
+      </g>
+
+      <!-- rays group, positioned and animated via JS -->
+      <g id="rays" opacity="0">
+        <!-- lines will be created by script -->
+      </g>
+
+    </svg>
+
+    <!-- Logo text under the hill -->
+    <div class="logo">
+      <span class="logo-outline">Numerical</span>
+      <span class="logo-filled">Art</span>
+    </div>
+
+    <!-- small caption to hint integration -->
+    <p class="hint">AI agents built for your business</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
